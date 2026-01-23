@@ -17,6 +17,18 @@
 
 ---
 
+## Table of Contents
+
+- [🔮 Vision](#-vision)
+- [✨ Key Features](#-key-features)
+- [🗺️ Roadmap & Future](#%EF%B8%8F-roadmap--future)
+- [🛠 Tech Stack](#-tech-stack)
+- [🚀 Getting Started](#-getting-started)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+
+---
+
 ## 🔮 Vision
 
 **PaperLess** isn't just another notes app. It's an exploration into the future of web interfaces—where depth, light, and motion converge to create software that feels *alive*. We believe that digital tools should be as beautiful as they are functional.
