@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileText, Star, Trash2, Plus, Github } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Sidebar = ({ activeTab, setActiveTab, onNewNote }) => {
   const navItems = [
@@ -9,64 +10,135 @@ const Sidebar = ({ activeTab, setActiveTab, onNewNote }) => {
   ];
 
   return (
-    <div className="flex flex-col h-full p-4">
+    <div className="sidebar">
       {/* Logo Area */}
-      <div className="flex items-center gap-3 px-2 mb-8 mt-2">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
-          <FileText size={18} className="text-white" />
+      <div className="sidebar-header" style={{ flexDirection: 'row', alignItems: 'center', gap: '12px', paddingLeft: '4px', marginBottom: '2.5rem' }}>
+        <motion.div 
+          whileHover={{ rotate: 180 }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          style={{ width: '32px', height: '32px', position: 'relative' }}
+        >
+           <div style={{ 
+              position: 'absolute', 
+              inset: 0, 
+              background: 'linear-gradient(to top right, #22d3ee, #a855f7)', 
+              borderRadius: '8px', 
+              filter: 'blur(4px)', 
+              opacity: 0.6 
+           }} />
+           <div style={{ 
+              position: 'relative', 
+              zIndex: 10, 
+              width: '100%', 
+              height: '100%', 
+              background: 'rgba(0,0,0,0.4)', 
+              backdropFilter: 'blur(12px)', 
+              border: '1px solid rgba(255,255,255,0.1)', 
+              borderRadius: '8px', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              overflow: 'hidden'
+           }}>
+              <img src="/favicon.png" alt="" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
+           </div>
+        </motion.div>
+        
+        <div className="sidebar-label" style={{ display: 'block' }}>
+           <h1 style={{ 
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontSize: '1.75rem', 
+              fontWeight: '700', 
+              lineHeight: '1',
+              letterSpacing: '-0.04em',
+              background: 'linear-gradient(to right, #ffffff, #94a3b8)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              position: 'relative'
+            }}>
+            Paper<span style={{ color: '#8b5cf6', WebkitTextFillColor: '#8b5cf6' }}>Less</span>
+            <div style={{ position: 'absolute', bottom: '-2px', left: '0', width: '20px', height: '2px', background: '#22d3ee', borderRadius: '4px' }} />
+           </h1>
         </div>
-        <h1 className="text-xl font-bold bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-transparent hidden lg:block">
-          PaperLess
-        </h1>
       </div>
 
       {/* New Note Button */}
-      <button
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         onClick={onNewNote}
-        className="mb-8 flex items-center justify-center lg:justify-start gap-3 w-full p-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 active:from-blue-700 active:to-blue-600 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all duration-300 group"
+        className="btn btn-primary w-full justify-center lg:justify-start group mb-8"
+        style={{ marginBottom: '2rem' }}
       >
-        <Plus size={20} className="group-hover:rotate-90 transition-transform duration-300" />
-        <span className="font-semibold hidden lg:block">New Note</span>
-      </button>
+        <motion.div
+           animate={{ rotate: 0 }}
+           whileHover={{ rotate: 90 }}
+           transition={{ duration: 0.2 }}
+        >
+             <Plus size={20} />
+        </motion.div>
+        <span className="sidebar-label">New Note</span>
+      </motion.button>
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-2">
+      <nav className="flex-1 flex flex-col gap-2">
         {navItems.map((item) => (
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className={`w-full flex items-center justify-center lg:justify-start gap-3 p-3 rounded-xl transition-all duration-200 group relative overflow-hidden ${
-              activeTab === item.id
-                ? 'bg-white/10 text-white shadow-inner'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-            }`}
+            className={`nav-btn ${activeTab === item.id ? 'active' : ''}`}
+            style={{ position: 'relative' }}
           >
-            <item.icon
-              size={20}
-              className={`transition-colors duration-200 ${
-                activeTab === item.id ? 'text-blue-400' : 'group-hover:text-blue-300'
-              }`}
-            />
-            <span className="font-medium hidden lg:block">{item.label}</span>
-            
-            {/* Active Indicator */}
             {activeTab === item.id && (
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-blue-500 rounded-r-full" />
+               <motion.div 
+                 layoutId="active-nav-indicator"
+                 className="nav-indicator lg:hidden"
+                 style={{ 
+                    position: 'absolute', 
+                    left: 0, 
+                    top: '10%', 
+                    bottom: '10%', 
+                    width: '4px', 
+                    height: '80%', 
+                    borderRadius: '0 4px 4px 0', 
+                    background: 'var(--primary)',
+                    boxShadow: '0 0 10px var(--primary-glow)'
+                 }}
+               />
             )}
+
+            {/* Desktop Magic Background */}
+            {activeTab === item.id && (
+               <motion.div 
+                  layoutId="active-nav-bg"
+                  className="absolute inset-0 rounded-xl bg-white/10 hidden lg:block"
+                  style={{ zIndex: -1 }}
+                  transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+               />
+            )}
+            
+            <item.icon
+              size={22}
+              className={`transition-colors duration-300 relative z-10`} 
+              color={activeTab === item.id ? 'var(--primary)' : 'currentColor'}
+            />
+            <span className="sidebar-label relative z-10" style={{ color: activeTab === item.id ? 'var(--text-main)' : 'inherit' }}>{item.label}</span>
           </button>
         ))}
       </nav>
 
-      {/* Footer / GitHub Link */}
-      <a
+      {/* Footer */}
+      <motion.a
+        whileHover={{ scale: 1.05, color: 'var(--text-main)' }}
         href="https://github.com/TarunyaProgrammer/Paperless"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-auto flex items-center justify-center lg:justify-start gap-3 p-3 text-slate-500 hover:text-slate-300 transition-colors"
+        className="nav-btn mt-auto"
+        style={{ marginTop: 'auto' }}
       >
         <Github size={20} />
-        <span className="text-sm font-medium hidden lg:block">GitHub</span>
-      </a>
+        <span className="sidebar-label">GitHub</span>
+      </motion.a>
     </div>
   );
 };

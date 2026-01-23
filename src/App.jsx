@@ -65,46 +65,60 @@ function App() {
         />
       }
     >
-      <div className="flex h-full">
-        {/* List Panel */}
-        <div className={`w-full md:w-80 lg:w-96 flex flex-col border-r border-[var(--glass-border)] transition-all duration-300 ${activeNoteId ? 'hidden md:flex' : 'flex'}`}>
-           <div className="p-4 border-b border-[var(--glass-border)]">
-              <h2 className="text-xl font-bold text-slate-100 mb-4 capitalize">{activeTab} Notes</h2>
-              <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-           </div>
-           
-           <NoteList 
-              notes={filteredNotes}
-              activeNoteId={activeNoteId}
-              onSelectNote={(note) => setActiveNoteId(note.id)}
-              onDeleteNote={handleDelete}
-              onToggleFavorite={toggleFavorite}
-              isTrash={activeTab === 'trash'}
-           />
-        </div>
+      {/* List Panel */}
+      <div 
+        className={`
+          flex-col h-full glass-panel rounded-3xl overflow-hidden transition-all duration-500 ease-in-out
+          ${activeNoteId ? 'hidden lg:flex lg:w-[350px]' : 'flex w-full lg:w-[350px]'}
+        `}
+      >
+         <div className="p-6 border-b border-light flex flex-col gap-4 bg-white/5 backdrop-blur-xl z-10 sticky top-0">
+            <h2 className="text-2xl font-bold capitalize bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+              {activeTab} Notes
+            </h2>
+            <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+         </div>
+         
+         <div className="flex-1 overflow-hidden">
+            <NoteList 
+               notes={filteredNotes}
+               activeNoteId={activeNoteId}
+               onSelectNote={(note) => setActiveNoteId(note.id)}
+               onDeleteNote={handleDelete}
+               onToggleFavorite={toggleFavorite}
+               isTrash={activeTab === 'trash'}
+            />
+         </div>
+      </div>
 
-        {/* Editor Panel */}
-        <div className={`flex-1 flex flex-col ${!activeNoteId ? 'hidden md:flex' : 'flex'}`}>
-            <div className="md:hidden p-2">
-                 <button onClick={() => setActiveNoteId(null)} className="text-blue-400 font-medium p-2">
-                     &larr; Back to List
-                 </button>
-            </div>
-            {activeTab === 'trash' && activeNoteId ? (
-                <div className="flex-1 flex flex-col items-center justify-center p-8 text-center opacity-70">
-                    <p className="mb-4 text-slate-300">This note is in the trash.</p>
-                    <div className="flex gap-4">
-                        <button onClick={() => restoreNote(activeNoteId)} className="bg-blue-600 px-4 py-2 rounded-lg text-white">Restore</button>
-                        <button onClick={() => handleDelete(activeNoteId)} className="bg-red-600 px-4 py-2 rounded-lg text-white">Delete Forever</button>
-                    </div>
-                </div>
-            ) : (
-                <NoteEditor 
-                  activeNote={activeNote}
-                  onUpdateNote={updateNote}
-                />
-            )}
-        </div>
+      {/* Editor Panel */}
+      <div 
+        className={`
+          flex-1 flex-col h-full glass-panel rounded-3xl overflow-hidden relative transition-all duration-500
+          ${!activeNoteId ? 'hidden lg:flex opacity-50 blur-[2px]' : 'flex opacity-100 blur-none'}
+        `}
+      >
+          {/* Mobile Back Button */}
+          <div className="lg:hidden p-4 absolute top-0 left-0 z-50">
+               <button onClick={() => setActiveNoteId(null)} className="flex items-center gap-2 text-primary font-medium p-2 bg-black/20 rounded-lg backdrop-blur-md">
+                   &larr; Back
+               </button>
+          </div>
+
+          {activeTab === 'trash' && activeNoteId ? (
+              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center opacity-70">
+                  <p className="mb-6 text-xl text-muted">This note is in the trash.</p>
+                  <div className="flex gap-4">
+                      <button onClick={() => restoreNote(activeNoteId)} className="btn btn-primary px-6">Restore Note</button>
+                      <button onClick={() => handleDelete(activeNoteId)} className="btn btn-danger px-6">Delete Forever</button>
+                  </div>
+              </div>
+          ) : (
+              <NoteEditor 
+                activeNote={activeNote}
+                onUpdateNote={updateNote}
+              />
+          )}
       </div>
     </Layout>
   );
